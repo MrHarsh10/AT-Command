@@ -3,24 +3,21 @@ branches: {
   }
 fileChange:
   /at.c:
-    newFile: !uuid '951505e5fe93b25228ce6b8e42cc94c0d9f3109a'
-    oldFile: !uuid '44328a435f5325ed811e2d67b50912e84d7292bb'
+    newFile: !uuid '941d2f96826b6fbd637e479512db30fe9d5d55c2'
+    oldFile: !uuid '951505e5fe93b25228ce6b8e42cc94c0d9f3109a'
   /at.h:
-    newFile: !uuid 'cfa8711fad9b87de55a2fd2dfbaa70b12ea532d0'
-    oldFile: !uuid '218be02ab8fbe010316569730f0314ffad0f72e7'
+    newFile: !uuid '9742f89f24846bffdd0a7fac8119fb6e178da535'
+    oldFile: !uuid 'cfa8711fad9b87de55a2fd2dfbaa70b12ea532d0'
   /at_chat.c:
-    newFile: !uuid 'e4a7b900550d38757c7f081ffe5abd7e2913ee7a'
-    oldFile: !uuid '7dbec56d74741bc8d7da92dd9f10e9a162e56994'
+    newFile: !uuid '4bc2d88e68b1bfc5ab54aa1c983e78473fc8cc2b'
+    oldFile: !uuid 'e4a7b900550d38757c7f081ffe5abd7e2913ee7a'
   /at_chat.h:
-    newFile: !uuid '0930fe82c25e7658ba0b72802f354a847cb534c9'
-    oldFile: !uuid '75a834f17c9ff9b5d2cf0dbc521ce623636787f9'
+    newFile: !uuid '2cdfdb79e513e93b6a9dc2fcc214f6e0a656b3d8'
+    oldFile: !uuid '0930fe82c25e7658ba0b72802f354a847cb534c9'
   /at_util.h:
-    newFile: !uuid '02c117057af823fb9b8816d5cebf43f230f5c7f1'
-    oldFile: null
-  /list.h:
-    newFile: !uuid '7e3f1432d586a2f931d4c529c8499cfea7b13eca'
-    oldFile: !uuid '565be8bf45952a378ad8bae053f5de3bbf8c9b02'
-gitCommitId: !uuid 'd87cbe4ca113ba1722213ad03d5455aefb3c256c'
+    newFile: !uuid 'bd2b6bd07bf7799a7fb5caf8c35b26fd63125089'
+    oldFile: !uuid '02c117057af823fb9b8816d5cebf43f230f5c7f1'
+gitCommitId: !uuid 'c6c8b8561df05a680bef100e7d2dc175d8ce7289'
 renames: {
   }
-revisionId: 6
+revisionId: 7
