@@ -2,10 +2,340 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid 'a62518110ab5517bdd5569f8ac558ba968fa3660'
-    oldFile: !uuid '1aefd4e64e5b3b5f6f711f262e6fea6671df392e'
-gitCommitId: !uuid '34bc525597b0d53082c9ce1cb57cd4dfdc7770a6'
+  /Demo:
+    newFile: !uuid '048b992082090cb7d0972543c5f8e54d14f8d59c'
+    oldFile: null
+  /Demo/AT-Command:
+    newFile: !uuid 'f2b7b28770089348c558028b16ab2b4a45210c52'
+    oldFile: null
+  /Demo/AT-Command/LICENSE:
+    newFile: !uuid 'ec5b8c5368a6abf4fbf411e9f2c3acca8db72381'
+    oldFile: null
+  /Demo/AT-Command/at_chat.c:
+    newFile: !uuid '532217436cb50c6e03b0a92d65067254c42ea026'
+    oldFile: null
+  /Demo/AT-Command/at_chat.h:
+    newFile: !uuid '0f6e397a122f4f641200ad30daabeca56a2fa744'
+    oldFile: null
+  /Demo/AT-Command/list.h:
+    newFile: !uuid '0810c2323f1734ebafac5d849180173cca7f4b98'
+    oldFile: null
+  /Demo/LICENSE:
+    newFile: !uuid 'ec5b8c5368a6abf4fbf411e9f2c3acca8db72381'
+    oldFile: null
+  /Demo/driver:
+    newFile: !uuid 'd46d3b0911cb57f0516d6e7bb55524c18c76283b'
+    oldFile: null
+  /Demo/driver/inc:
+    newFile: !uuid 'efea48df5d309cf81b92ef81e8506d9ea459c954'
+    oldFile: null
+  /Demo/driver/inc/mcu_flash.h:
+    newFile: !uuid 'abb56bb2eff26acdfe85572618adb7e4ea355e6c'
+    oldFile: null
+  /Demo/driver/inc/tty.h:
+    newFile: !uuid 'b8ba8ce7459296b4a004ef3c2737809f750cb975'
+    oldFile: null
+  /Demo/driver/inc/wifi_uart.h:
+    newFile: !uuid 'a8916208075f6b5fe7995725446a5ea78d253070'
+    oldFile: null
+  /Demo/driver/src:
+    newFile: !uuid 'bad24e96b780bbc7a88eca0c611964b9a28055cd'
+    oldFile: null
+  /Demo/driver/src/mcu_flash.c:
+    newFile: !uuid '0ac8a197ef470c3678ea4a10244736b2cacc2da7'
+    oldFile: null
+  /Demo/driver/src/tty.c:
+    newFile: !uuid '40a5c72f7b77d2d4fe870ea50077514892ea4a90'
+    oldFile: null
+  /Demo/driver/src/wifi_uart.c:
+    newFile: !uuid '92c8fa7631e6b350ba7c58872c9519977aeb9246'
+    oldFile: null
+  /Demo/framework:
+    newFile: !uuid '7954fb9a37f26100363e0c2e66f7b83209788e85'
+    oldFile: null
+  /Demo/framework/blink.c:
+    newFile: !uuid '1ce7398741ee8a2f8e37548b0bf391b530e743bf'
+    oldFile: null
+  /Demo/framework/blink.h:
+    newFile: !uuid 'a835eeb8c1d0f5d7bb232ce613751bd89797f052'
+    oldFile: null
+  /Demo/framework/cli.c:
+    newFile: !uuid 'b3c195a98974f9fbc91501388bd97a586131df52'
+    oldFile: null
+  /Demo/framework/cli.h:
+    newFile: !uuid '9f740ac3fc5d72afded4ae2f2a96ed151af3a4ab'
+    oldFile: null
+  /Demo/framework/comdef.h:
+    newFile: !uuid '3908fec7537be46ff27659cea9c5ea6648104c10'
+    oldFile: null
+  /Demo/framework/key.c:
+    newFile: !uuid '839eee1daaa20184daf55aa7b5b8e70935099a1a'
+    oldFile: null
+  /Demo/framework/key.h:
+    newFile: !uuid '6b019312a03d5ac83be884a40fe813d29609d819'
+    oldFile: null
+  /Demo/framework/module.c:
+    newFile: !uuid 'bf80a3dca032c79fa7ee5cedd425bbfb5ff2e098'
+    oldFile: null
+  /Demo/framework/module.h:
+    newFile: !uuid '3457eeae6b9e89fc949c61c25b1532954216921d'
+    oldFile: null
+  /Demo/framework/qlink.h:
+    newFile: !uuid '367014f699736d2f79f49b115039110f7d828e93'
+    oldFile: null
+  /Demo/framework/queue.c:
+    newFile: !uuid 'e9d7f9fa11359ce83787722e1566a18d030f7da2'
+    oldFile: null
+  /Demo/framework/queue.h:
+    newFile: !uuid '876d0158e65cf8b4fe224dc6adf434cd5ce88741'
+    oldFile: null
+  /Demo/framework/ringbuffer.c:
+    newFile: !uuid '5d5af2e0d14cd96a05938ac43edaa8d24929a18a'
+    oldFile: null
+  /Demo/framework/ringbuffer.h:
+    newFile: !uuid '6df83fc10830d7d2ca8c62c8fd406f4fb92edff1'
+    oldFile: null
+  /Demo/iar:
+    newFile: !uuid 'e9a2eb87dc1e317f55c0520dabddaaf570577d42'
+    oldFile: null
+  /Demo/iar/codebrick.ewd:
+    newFile: !uuid '7368127d259262b7680396c57324ee70b5a3be89'
+    oldFile: null
+  /Demo/iar/codebrick.ewp:
+    newFile: !uuid '3e1ca0247039cd7a447321b221a214d210ae0036'
+    oldFile: null
+  /Demo/iar/codebrick.ewt:
+    newFile: !uuid 'f5a838c507aa1c182abddcfb2d06948cd79a761d'
+    oldFile: null
+  /Demo/iar/codebrick.eww:
+    newFile: !uuid '59411d08b130cde5ced52daf404eb062d2ccb1a5'
+    oldFile: null
+  /Demo/lib:
+    newFile: !uuid '92009870e7792d6e2de7fae7bb5146418ac76749'
+    oldFile: null
+  /Demo/lib/CMSIS:
+    newFile: !uuid 'fd6e2672db537f67818f5d7b4701f6d2fdca9c0c'
+    oldFile: null
+  /Demo/lib/CMSIS/Include:
+    newFile: !uuid '488b7876e50902cdd08b07e821fdc63981cd0269'
+    oldFile: null
+  /Demo/lib/CMSIS/Include/arm_common_tables.h:
+    newFile: !uuid '34f910f9bafd53a88e8b9555073ba190697323a5'
+    oldFile: null
+  /Demo/lib/CMSIS/Include/arm_math.h:
+    newFile: !uuid 'd8901db155e3a6236a23dc2b2c887c785fd95efd'
+    oldFile: null
+  /Demo/lib/CMSIS/Include/core_cm0.h:
+    newFile: !uuid 'edd522173e1503c34f0989b60dd8a6d37dfa43d1'
+    oldFile: null
+  /Demo/lib/CMSIS/Include/core_cm3.h:
+    newFile: !uuid 'c15e10ae2c567c19a758f652b0a1a72fd3da2e44'
+    oldFile: null
+  /Demo/lib/CMSIS/Include/core_cm4.h:
+    newFile: !uuid '76bf8292a9718b63d48510179dd49a081ce908dd'
+    oldFile: null
+  /Demo/lib/CMSIS/Include/core_cm4_simd.h:
+    newFile: !uuid '479188696b158d0959aebd74f6ab2f79ba9c64a5'
+    oldFile: null
+  /Demo/lib/CMSIS/Include/core_cmFunc.h:
+    newFile: !uuid 'c999b1c83b0bd19fad57f629bcf4d510042663bb'
+    oldFile: null
+  /Demo/lib/CMSIS/Include/core_cmInstr.h:
+    newFile: !uuid 'ceb4f8756865c2d2373e6d2866f1a3fad5b3b4d9'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx:
+    newFile: !uuid 'e8c7a2bf9a85b34c7c3cf655d9f31e3ca0618fba'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Include:
+    newFile: !uuid '4fd458f00f95bf715889b913b3c88aceabf93647'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Include/stm32f4xx.h:
+    newFile: !uuid '98ccc64dab07f5e533bbd35c1193448f3bc51cec'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Include/system_stm32f4xx.h:
+    newFile: !uuid '7b298509efc6020401a41c8e8e33c3b428f53e74'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Source:
+    newFile: !uuid '9555de7c371a1216d5a4ae1ba46767ced2c3a953'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Source/arm:
+    newFile: !uuid '26c1c5707e0dff349d1dcf624a85079ae7095983'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Source/arm/startup_stm32f4xx.s:
+    newFile: !uuid 'a8d04e0f7e6f726b9dfab546b745d6412db37a5e'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Source/iar:
+    newFile: !uuid '4e7ec1a892dad7838df3af47e243f8c88eef779a'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Source/iar/startup_stm32f4xx.s:
+    newFile: !uuid '38e7330de85f96717f2dde5ff1e7168d501995f3'
+    oldFile: null
+  /Demo/lib/CMSIS/STM32F4xx/Source/system_stm32f4xx.c:
+    newFile: !uuid '144e83f9ff45f66dfd4eb2eb9a3548a7b1690d2b'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver:
+    newFile: !uuid '22d7ca3d988ed6aed49ba6503fac7710e176042d'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc:
+    newFile: !uuid '238beee1f3fcaa3079e5c8615750080c31c048f1'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/misc.h:
+    newFile: !uuid '7a203eeb6801e9f23edeaeac19744ea6c53fc6fe'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_adc.h:
+    newFile: !uuid 'dba848ca74f69e741126d90aef41fb361ca135ea'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_exti.h:
+    newFile: !uuid 'bda295c424228c7a9c0f5debce2685c2be1b560a'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_flash.h:
+    newFile: !uuid 'd1a7616cba86cc1367cfe58a302ff2f85f2964ab'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_gpio.h:
+    newFile: !uuid '3cb99e4b21ab8d5031e6d2fc23a5cbbed82592e0'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_i2c.h:
+    newFile: !uuid 'c782c3b956f9a00d5be9bce381d524bf776c5a94'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_iwdg.h:
+    newFile: !uuid '103bde8227c630eb99bf354a7a7e518273f7e480'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_pwr.h:
+    newFile: !uuid '6bc0404362cdd243932a0708a887f14d9f6844a4'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_rcc.h:
+    newFile: !uuid '378185646ea49df1b064b8ca6040dbb5ab864352'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_rtc.h:
+    newFile: !uuid '94ffb658164b618f2f191c0dfb03d4d5906467c9'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_spi.h:
+    newFile: !uuid '095b63a1f2e9cb1959561ac23752e0b2185f1e48'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_syscfg.h:
+    newFile: !uuid '98eed9b70def2f748f5c7a96c9ae18be05d3a1ee'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_tim.h:
+    newFile: !uuid 'a136f88207340f9883406da0eb15a8346db2c483'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/inc/stm32f4xx_usart.h:
+    newFile: !uuid '3a411228f769bf31ff8cd7aa13447929445815e2'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src:
+    newFile: !uuid '0999b826ea7d26f4ee2abea6324cb5c77a8b92ea'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/misc.c:
+    newFile: !uuid '19fba01394a59f9873c13300f655362ef71045c5'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_exti.c:
+    newFile: !uuid '4b9b4b32faa302a908dbbf8db78d580a38159e84'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_flash.c:
+    newFile: !uuid '0aea3bd1ad444f87ea5486beeb9ae63f7303e9c6'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_gpio.c:
+    newFile: !uuid 'c932947e25bba6dd66e78a5f3acf657d3179ce67'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_iwdg.c:
+    newFile: !uuid '7c6afc722df4673e3992675bc10ea951841104a9'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_pwr.c:
+    newFile: !uuid '5afbd8c1df799c8c67d44f98b232b7ea354e02c0'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_rcc.c:
+    newFile: !uuid '229f24d3bfcd12b75e45903999b2871923681d89'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_rtc.c:
+    newFile: !uuid 'c1af02bdbd51ac0532c340f5c9a47c384d5dac78'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_spi.c:
+    newFile: !uuid 'c01f321dd18135986f232b382585fc07cdaa7a53'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_syscfg.c:
+    newFile: !uuid 'fb81e76eb8554d33ab92e9f09b7c1beff5c893a7'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_tim.c:
+    newFile: !uuid '78848e51aa15d30c7dc9ab3ab1f2ca00c4822041'
+    oldFile: null
+  /Demo/lib/STM32F4xx_StdPeriph_Driver/src/stm32f4xx_usart.c:
+    newFile: !uuid 'f2333d0bbdc7798c18e325660f3ec9d5fe323055'
+    oldFile: null
+  /Demo/makeclean.bat:
+    newFile: !uuid 'b251803f0799782956497adbb66d453c3c28e7a4'
+    oldFile: null
+  /Demo/mdk:
+    newFile: !uuid 'a3b67743d608c83e58c9d3d8b2fa4f12db24226c'
+    oldFile: null
+  /Demo/mdk/JLinkSettings.ini:
+    newFile: !uuid 'de1b137f35e55f5e2f0bfc2e56938d709c3cf51f'
+    oldFile: null
+  /Demo/mdk/codebrick.uvopt:
+    newFile: !uuid '51fc39241c403a345cfd469a47fc500b51fe17f7'
+    oldFile: null
+  /Demo/mdk/codebrick.uvproj:
+    newFile: !uuid 'ba1b8a1c8788c41dd7b030d317f61056006a23d9'
+    oldFile: null
+  /Demo/user:
+    newFile: !uuid '4f0fa13d79da2b0d2c3922fda1a09e1fb69568fa'
+    oldFile: null
+  /Demo/user/cmd:
+    newFile: !uuid '7ab67112fc12dfc24d0179c3da527ed1eb8c6f83'
+    oldFile: null
+  /Demo/user/cmd/cmd_devinfo.c:
+    newFile: !uuid 'fde25f57acc004344a2317e80f6d6a9b3a708337'
+    oldFile: null
+  /Demo/user/config.h:
+    newFile: !uuid 'a0f02499dc88bc22fa76c656fb435173b23e6b26'
+    oldFile: null
+  /Demo/user/led.c:
+    newFile: !uuid 'b99a630bb94aed1a0f5a4584e5f5df752f85cd7b'
+    oldFile: null
+  /Demo/user/led.h:
+    newFile: !uuid '5ae3d737b19ee1aa38822cd21d1ac98938cea6c9'
+    oldFile: null
+  /Demo/user/main.c:
+    newFile: !uuid '752110105d4fb95fdc7faed111eca5deb415d3cf'
+    oldFile: null
+  /Demo/user/platform.c:
+    newFile: !uuid '4fd87e52c3751537cff51601948af11c332ec745'
+    oldFile: null
+  /Demo/user/platform.h:
+    newFile: !uuid '01e66b193cf0433a3905f0d22a36b592181a5ed1'
+    oldFile: null
+  /Demo/user/public.c:
+    newFile: !uuid '085aa7797f0bbf474cbe9b6f1f49d1d663b88e8d'
+    oldFile: null
+  /Demo/user/public.h:
+    newFile: !uuid '45820a3fc23636979e3eb0121b626fa4ba016a9e'
+    oldFile: null
+  /Demo/user/stm32f4xx_conf.h:
+    newFile: !uuid 'c0175a467690b9babeb2d6e4311c7f1cb9dd41fd'
+    oldFile: null
+  /Demo/user/stm32f4xx_it.c:
+    newFile: !uuid 'ad94dffe1099a47178a56c4fa3aa3c76d0f13fde'
+    oldFile: null
+  /Demo/user/stm32f4xx_it.h:
+    newFile: !uuid '2031f8f665d0b0ca37cc9162179dbaf8b753cf8e'
+    oldFile: null
+  /Demo/user/task:
+    newFile: !uuid '2208d258a44f4233a097c4fd238cf4be269d0d34'
+    oldFile: null
+  /Demo/user/task/cli_task.c:
+    newFile: !uuid '7bfb6734db856d3e064036646a96868835b519a0'
+    oldFile: null
+  /Demo/user/task/task_key.c:
+    newFile: !uuid '88a60341109b65eb26cb0d7d5501938234af2b94'
+    oldFile: null
+  /Demo/user/task/wifi_task.c:
+    newFile: !uuid '85922c9585fc988f41c993a8ee8c740f9c21e01a'
+    oldFile: null
+  /images:
+    newFile: !uuid '26b24dd831e552176c03ed07e067e42c8dff87e4'
+    oldFile: null
+  /images/wifi.jpg:
+    newFile: !uuid 'dedb0fc4fee7068d7fc7dc3761c9ce316aeefd49'
+    oldFile: null
+gitCommitId: !uuid 'e95ea83470800eb16cfcb4be2dca6caa1a140272'
 renames: {
   }
-revisionId: 11
+revisionId: 12
