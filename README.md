@@ -1,6 +1,6 @@
 # AT Command
 
-[![License](https://img.shields.io/badge/license-Apache%202-green.svg)](https://gitee.com/moluo-tech/ril/blob/master/LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202-green.svg)](https://gitee.com/moluo-tech/AT-Command/blob/master/LICENSE)
 
 ## 简介
 
@@ -171,7 +171,7 @@ Device power on event detected!
 
 **更多详细的使用说明，请参考：**
 
-- [介绍](https://gitee.com/moluo-tech/AT-Command/docs/readme.md)
-- [快速上手](https://gitee.com/moluo-tech/AT-Command/docs/quickStart.md)
-- [高级教程](https://gitee.com/moluo-tech/AT-Command/docs/Expert.md)
-- [平台移植](https://gitee.com/moluo-tech/AT-Command/docs/Porting.md)
+- [介绍](https://gitee.com/moluo-tech/AT-Command/blob/master/docs/readme.md)
+- [快速上手](https://gitee.com/moluo-tech/AT-Command/blob/master/docs/quickStart.md)
+- [高级教程](https://gitee.com/moluo-tech/AT-Command/blob/master/docs/Expert.md)
+- [平台移植](https://gitee.com/moluo-tech/AT-Command/blob/master/docs/Porting.md)
