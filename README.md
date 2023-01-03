@@ -171,7 +171,7 @@ Device power on event detected!
 
 **更多详细的使用说明，请参考：**
 
-- [介绍](https://gitee.com/moluo-tech/AT-Command/blob/master/docs/readme.md)
-- [快速上手](https://gitee.com/moluo-tech/AT-Command/blob/master/docs/quickStart.md)
-- [高级教程](https://gitee.com/moluo-tech/AT-Command/blob/master/docs/Expert.md)
-- [平台移植](https://gitee.com/moluo-tech/AT-Command/blob/master/docs/Porting.md)
+- [介绍](http://moluo-tech.gitee.io/at-command/#/)
+- [快速上手](http://moluo-tech.gitee.io/at-command/#/quickStart.md)
+- [高级教程](http://moluo-tech.gitee.io/at-command/#/Expert.md)
+- [平台移植](http://moluo-tech.gitee.io/at-command/#/Porting.md)

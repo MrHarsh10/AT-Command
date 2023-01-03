@@ -9,5 +9,5 @@
  - 多实例并存
 
 
-[Gitee](https://gitee.com/moluo-tech/AT)
-[GitHub](https://gitee.com/moluo-tech/AT)
+[Gitee](https://gitee.com/moluo-tech/AT-Command)
+[GitHub](https://gitee.com/moluo-tech/AT-Command)
