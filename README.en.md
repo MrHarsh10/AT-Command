@@ -170,7 +170,7 @@ Following the command line prompts, enter the serial number and press enter to v
 
 **For more detailed instructions, please refer to:**
 
-- [Introduction](http://moluo-tech.gitee.io/at-command/#/)
+- [Introduction](http://moluo-tech.gitee.io/at-command/#/README.md)
 - [Quick Start Guide](http://moluo-tech.gitee.io/at-command/#/quickStart.m)
 - [Advanced course](http://moluo-tech.gitee.io/at-command/#/Expert.md)
 - [Platform porting](http://moluo-tech.gitee.io/at-command/#/Porting.md)
