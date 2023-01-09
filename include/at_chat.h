@@ -8,11 +8,16 @@
  * Change Logs:
  * Date           Author       Notes
  * 2020-01-02     roger.luo    Initial version
- * 2021-01-20     roger.luo    Add debugging interface, and at the same time solve 
- *                             the problem of uninitialized linked list leading to 
- *                             segment fault.
- * 2021-03-03     roger.luo    Fix the problem of frequent print receive timeout caused by not clearing the URC counter.
+ * 2021-01-20     roger.luo    Add debugging interface, and at the same time 
+ *                             solve  the problem of uninitialized linked list 
+ *                             leading  to segment fault.
+ * 2021-03-03     roger.luo    Fix the problem of frequent print receive timeout 
+ *                             caused by not clearing the URC counter.
  * 2022-10-01     roger.luo    Redesign the entire AT framework and release V2.0.
+ * 2023-01-09     roger.luo    Optimized the processing logic when multi-line 
+ *                             command execution fails.
+ * 2023-01-10     roger.luo    Resolve URC message containing ':' character 
+ *                             causing parsing failure.
  ******************************************************************************/
 #ifndef _AT_CHAT_H_
 #define _AT_CHAT_H_
@@ -243,7 +248,7 @@ bool at_exec_cmd(at_obj_t *at, const at_attr_t *attr, const char *cmd, ...);
 
 bool at_exec_vcmd(at_obj_t *at, const at_attr_t *attr, const char *cmd, va_list va);
 
-bool at_send_singlline(at_obj_t *at, at_callback_t cb, int timeout, int retry, const char *singlline);
+bool at_send_singlline(at_obj_t *at, const at_attr_t *attr, const char *singlline);
 
 bool at_send_multiline(at_obj_t *at, const at_attr_t *attr, const char **multiline);
 
