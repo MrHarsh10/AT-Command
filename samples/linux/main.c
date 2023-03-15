@@ -133,10 +133,12 @@ static void sample_show_memory(void)
  */
 static void sample_singlline(void)
 {
+    at_attr_t attr;
+    at_attr_deinit(&attr);    
     // => AT+CSQ
     // <= +CSQ:<rssi>,<ber>
     // <= OK    
-    at_send_singlline(at_obj, NULL, 200, 1, "AT+CSQ");  
+    at_send_singlline(at_obj, &attr, "AT+CSQ");  
 }
 
 /**

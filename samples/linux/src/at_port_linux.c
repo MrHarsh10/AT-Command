@@ -7,6 +7,7 @@
  */
 #include <stddef.h>
 #include <stdlib.h>
+#include <sys/time.h>
 
 /**
  * @brief Custom malloc for AT component.
