@@ -2,13 +2,22 @@
 branches: {
   }
 fileChange:
-  /docs:
-    newFile: !uuid '0373437a634a8e5be84f9964fe11fcc778482f45'
-    oldFile: !uuid 'fa47e58fefb19920b9605e7b97e5b74cdee246fd'
-  /docs/sidebar.md:
-    newFile: !uuid '2474fd880fc9f5453ccbe5c38390f88d3b6a4602'
-    oldFile: !uuid '00f955e31757473ab88e090b860643cd053eb97b'
-gitCommitId: !uuid '7cad235d054646f842c7c8b69ab5398e6979591c'
+  /samples:
+    newFile: !uuid '0b725db7a67f82e34fed5918a9cf9485cb7af2f6'
+    oldFile: !uuid '5772274e39dc7bfd6525dafbb1accbd898694a28'
+  /samples/linux:
+    newFile: !uuid '4256481eb524cc94a9a5f979c3d6c7d0a09bce37'
+    oldFile: !uuid 'a5166f94ba75687d49db5a223492bc099120965c'
+  /samples/linux/main.c:
+    newFile: !uuid '9167ff9de88704541e0633a4fe08a586ff7eec93'
+    oldFile: !uuid '2dee640a71ba1bd197259502bad46b6132988e16'
+  /samples/linux/src:
+    newFile: !uuid '48849f967b29d2b4a540ec488b178f1f4541781b'
+    oldFile: !uuid 'efc7d5ac3880cc019254d244c6076797ca6ee84b'
+  /samples/linux/src/at_port_linux.c:
+    newFile: !uuid '5357d692c97f49c646af592393b089404244529e'
+    oldFile: !uuid 'd54be16986be4bf9dba25a4284d32627117c4e33'
+gitCommitId: !uuid '0c389b6ce03ef1391ad4f88cea38bcba091284ef'
 renames: {
   }
-revisionId: 30
+revisionId: 31
