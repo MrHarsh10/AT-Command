@@ -3,21 +3,21 @@ branches: {
   }
 fileChange:
   /samples:
-    newFile: !uuid '0b725db7a67f82e34fed5918a9cf9485cb7af2f6'
-    oldFile: !uuid '5772274e39dc7bfd6525dafbb1accbd898694a28'
-  /samples/linux:
-    newFile: !uuid '4256481eb524cc94a9a5f979c3d6c7d0a09bce37'
-    oldFile: !uuid 'a5166f94ba75687d49db5a223492bc099120965c'
-  /samples/linux/main.c:
-    newFile: !uuid '9167ff9de88704541e0633a4fe08a586ff7eec93'
-    oldFile: !uuid '2dee640a71ba1bd197259502bad46b6132988e16'
-  /samples/linux/src:
-    newFile: !uuid '48849f967b29d2b4a540ec488b178f1f4541781b'
-    oldFile: !uuid 'efc7d5ac3880cc019254d244c6076797ca6ee84b'
-  /samples/linux/src/at_port_linux.c:
-    newFile: !uuid '5357d692c97f49c646af592393b089404244529e'
-    oldFile: !uuid 'd54be16986be4bf9dba25a4284d32627117c4e33'
-gitCommitId: !uuid '0c389b6ce03ef1391ad4f88cea38bcba091284ef'
+    newFile: !uuid '62edbc75c3fa04fcb07fdb24eb73942117ddda85'
+    oldFile: !uuid '0b725db7a67f82e34fed5918a9cf9485cb7af2f6'
+  /samples/none_os:
+    newFile: !uuid 'e3ddce23a788566debc66cc127d21e931d36b156'
+    oldFile: !uuid '4de1f9e521fbbc037ee7daaf5efead286b60f34e'
+  /samples/none_os/user:
+    newFile: !uuid 'bb1a2766f74d4bd0f7f31a6ad5ada9cb031c0d6d'
+    oldFile: !uuid 'd8c4fe828cc2c122d1eaa5d4d0076dd85da7c013'
+  /samples/none_os/user/task:
+    newFile: !uuid '073607ac7bda723ed780075757fde100eeaabec2'
+    oldFile: !uuid '54928d35c3b1659597cab2e2dbf7a8ce35ee3afd'
+  /samples/none_os/user/task/wifi_task.c:
+    newFile: !uuid 'b0de4efbd1de644a744d234b60958a5a2d56e3da'
+    oldFile: !uuid '1cd4d5135a8c1c66507bbfeffbb2c659afdddf1b'
+gitCommitId: !uuid 'ea068791df72bf2ea53b7152aaafbec8401f192f'
 renames: {
   }
-revisionId: 31
+revisionId: 32
