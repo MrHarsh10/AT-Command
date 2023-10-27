@@ -14,6 +14,7 @@ AT command(V2) 一款管理AT命令通信交互组件， 适用于Modem、WIFI�
  - 支持多个AT设备通信管理。
  - 支持内存使用监视与限制。
  - 支持命令请求的生命周期管理，实时监视命令执行状态。
+ - 支持命令透传
 
 ## 系统要求
 
@@ -42,8 +43,8 @@ V1版本分成了两个模块，"at"模块仅适用于在OS环境下运行，而
 static const at_adapter_t at_adapter = {
     .lock          = at_mutex_lock，           //多任务上锁(非OS下填NULL)
     .unlock        = at_mutex_unlock，         //多任务解锁(非OS下填NULL)
-    .write         = at_device_write，         //数据写接口(非阻塞式)
-    .read          = at_device_read，          //数据读接口(非阻塞式)
+    .write         = at_device_write，         //串口数据写接口(非阻塞式)
+    .read          = at_device_read，          //串口数据读接口(非阻塞式)
     .debug         = at_debug，                //调试打印接口(不需要则填NULL) 
     .recv_bufsize  = 256                       //接收缓冲区大小(按实际情况填写)
 };

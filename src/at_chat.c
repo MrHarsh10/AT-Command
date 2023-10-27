@@ -18,6 +18,10 @@
  *                             command execution fails.
  * 2023-01-10     roger.luo    Resolve URC message containing ':' character 
  *                             causing parsing failure.
+ * 2023-02-23     roger.luo    Added a temporary disable interface for URC to 
+ *                             solve the problem of URC matching exception when 
+ *                             receiving binary data from the modem.
+ * 2023-10-27     roger.luo    Added the function of transparent data transmission.
  ******************************************************************************/
 #include "at_chat.h"
 #include "at_port.h"
@@ -118,17 +122,20 @@ typedef struct {
     unsigned short    urc_bufsize;      
     unsigned short    urc_cnt;          
     unsigned short    urc_target;       /* The target data length of the current URC frame*/
-    unsigned short    urc_tbl_size;     
+    unsigned short    urc_tbl_size;    
+    unsigned short    urc_disable_time;     
 #endif    
     unsigned short    list_cnt;         
     unsigned short    recv_bufsize;     
     unsigned short    recv_cnt;         /* Command response receives counter*/
     unsigned short    match_len;        /* Response information matching length*/
     unsigned char     match_mask;       /* Response information matching mask*/
+    unsigned          urc_enable: 1;    
     unsigned          urc_match : 1;    
     unsigned          enable    : 1;    /* Enable the work */
     unsigned          disposing : 1;    
     unsigned          err_occur : 1;    
+    unsigned          raw_trans : 1;
 } at_info_t;
 
 /**
@@ -514,11 +521,12 @@ static int do_cmd_handler(at_info_t *ai)
             ai->match_mask |= strstr(ai->recvbuf, AT_DEF_RESP_ERR) ? MATCH_MASK_ERROR : 0x00;
         }
         if (ai->match_mask & MATCH_MASK_ERROR) {  
+			AT_DEBUG(ai, "<-\r\n%s\r\n", ai->recvbuf);
             if (env->i++ >= attr->retry) {
                 do_at_callback(ai, wi, AT_RESP_ERROR);
                 return true;
             }
-            AT_DEBUG(ai, "<-\r\n%s\r\n", ai->recvbuf);
+            
             env->state = AT_STAT_RETRY; //If the command responds incorrectly, it will wait for a while and try again.
             env->reset_timer(env); 
         }
@@ -526,12 +534,12 @@ static int do_cmd_handler(at_info_t *ai)
             do_at_callback(ai, wi, AT_RESP_OK);
             return true;
         } else if (env->is_timeout(env, attr->timeout)) {
+			AT_DEBUG(ai, "Command response timeout, retry:%d\r\n", env->i);
             if (env->i++ >= attr->retry) {
                 do_at_callback(ai, wi, AT_RESP_TIMEOUT);
                 return true;
             }            
-            env->state = AT_STAT_SEND;
-            AT_DEBUG(ai, "Command response timeout, retry:%d\r\n", env->i);
+            env->state = AT_STAT_SEND;            
         }
         break;        
     case AT_STAT_RETRY:
@@ -667,13 +675,13 @@ static void urc_handler_entry(at_info_t *ai, urc_recv_status status, char *urc, 
 {
     int remain;
     at_urc_info_t ctx = {status, urc, size};
+    if (ai->urc_target > 0)
+        AT_DEBUG(ai, "<=\r\n%.5s..\r\n", urc);
+    else 
+        AT_DEBUG(ai, "<=\r\n%s\r\n", urc);    
     /* Send URC event notification. */
     remain = ai->urc_item ? ai->urc_item->handler(&ctx) : 0;
     if (remain == 0 && (ai->urc_item || ai->cursor == NULL)) {
-        if (ai->urc_target > 0)
-            AT_DEBUG(ai, "<=\r\n%.5s..\r\n", urc);
-        else 
-            AT_DEBUG(ai, "<=\r\n%s\r\n", urc);
         urc_reset(ai);
     } else {
         AT_DEBUG(ai,"URC receives %d bytes remaining.\r\n", remain);
@@ -688,8 +696,8 @@ static void urc_timeout_process(at_info_t *ai)
     if (ai->urc_cnt > 0 && AT_IS_TIMEOUT(ai->urc_timer, AT_URC_TIMEOUT)) {        
         if (ai->urc_cnt > 2 && ai->urc_item != NULL) {
             ai->urcbuf[ai->urc_cnt] = '\0';
-            urc_handler_entry(ai, URC_RECV_TIMEOUT, ai->urcbuf, ai->urc_cnt);
-            AT_DEBUG(ai,"urc recv timeout=>%s\r\n", ai->urcbuf);            
+            AT_DEBUG(ai,"urc recv timeout=>%s\r\n", ai->urcbuf);  
+            urc_handler_entry(ai, URC_RECV_TIMEOUT, ai->urcbuf, ai->urc_cnt);                      
         }
         urc_reset(ai);     
     }  
@@ -710,6 +718,12 @@ static void urc_recv_process(at_info_t *ai, char *buf, unsigned int size)
         urc_timeout_process(ai);
         return;
     }
+    if (!ai->urc_enable) {
+        if (!AT_IS_TIMEOUT(ai->urc_timer, ai->urc_disable_time))
+            return;
+        ai->urc_enable = 1;
+        AT_DEBUG(ai, "Enable the URC match handler\r\n");
+    }    
     urc_buf  = ai->urcbuf;
     while (size--) {
         ch = *buf++;
@@ -749,6 +763,8 @@ static void urc_recv_process(at_info_t *ai, char *buf, unsigned int size)
  */
 static void resp_recv_process(at_info_t *ai, const char *buf, unsigned int size)
 {
+    if (size == 0)
+        return;    
     if (ai->recv_cnt + size >= ai->recv_bufsize) //Receive overflow, clear directly.
         ai->recv_cnt = 0;
 
@@ -843,6 +859,8 @@ at_obj_t *at_obj_create(const at_adapter_t *adap)
 #endif
     e              = &ai->env;
     ai->recv_cnt   = 0;
+    ai->urc_enable = 1;
+    ai->enable     = 1;    
     //Initialization of public work environment.
     e->is_timeout  = at_is_timeout;
     e->println     = println;
@@ -885,11 +903,12 @@ void at_obj_destroy(at_obj_t *obj)
  */
 bool at_obj_busy(at_obj_t *at)
 {
-    return !list_empty(&obj_map(at)->hlist) || !list_empty(&obj_map(at)->llist);
+    return !list_empty(&obj_map(at)->hlist) || !list_empty(&obj_map(at)->llist) 
+        || obj_map(at)->urc_cnt != 0;
 }
 
 /**
- * @brief   Suspend all AT work items
+ * @brief   Enable/Disable the AT work
  */
 void at_obj_set_enable(at_obj_t *at, int enable)
 {
@@ -1187,6 +1206,71 @@ at_resp_code  at_work_get_result(at_context_t *ctx)
 
 #endif
 
+#if AT_RAW_TRANSPARENT_EN
+/**
+ * @brief  Data transparent transmission processing.
+ */
+static void at_raw_trans_process(at_obj_t *obj)
+{
+    unsigned char rbuf[32];
+    int size;
+    int i;
+    at_info_t *ai = obj_map(obj);
+    if (obj->raw_conf == NULL)
+        return;
+    size = obj->adap->read(rbuf, sizeof(rbuf));
+    if (size > 0 ){
+        obj->raw_conf->write(rbuf, size);
+    }
+    size = obj->raw_conf->read(rbuf, sizeof(rbuf));
+    if (size > 0) {
+        obj->adap->write(rbuf, size);
+    } 
+    //Exit command detection
+    if (obj->raw_conf->exit_cmd != NULL) {
+        for (i = 0; i < size; i++) {
+            if (ai->recv_cnt >= ai->recv_bufsize)
+                ai->recv_cnt = 0;
+            ai->recvbuf[ai->recv_cnt] = rbuf[i];
+            if (rbuf[i] == '\r' || rbuf[i] == 'n') {
+                ai->recvbuf[ai->recv_cnt] = '\0';
+                ai->recv_cnt = 0;
+                if (strcasecmp(obj->raw_conf->exit_cmd, ai->recvbuf) != 0) {
+                    continue;
+                }
+                if (obj->raw_conf->on_exit) {
+                    obj->raw_conf->on_exit();
+                }
+            } else {
+                ai->recv_cnt++;
+            }
+        }
+    }
+}
+
+/**
+ * @brief  Enter transparent transmission mode.
+ * @param  conf The configuration for transparent transmission mode.
+ */
+void at_raw_transport_enter(at_obj_t *obj, const at_raw_trans_conf_t *conf)
+{
+    at_info_t *ai = obj_map(obj);
+    obj->raw_conf = conf;
+    ai->raw_trans = 1;
+    ai->recv_cnt  = 0;
+}
+
+/**
+ * @brief  Exit transparent transmission mode.
+ */
+void at_raw_transport_exit(at_obj_t *obj)
+{
+    at_info_t *ai = obj_map(obj);
+    ai->raw_trans = 0;
+}
+
+#endif
+
 /**
  * @brief  AT work polling processing.
  */
@@ -1195,6 +1279,12 @@ void at_obj_process(at_obj_t *at)
     char rbuf[64];
     int read_size;
     register at_info_t *ai = obj_map(at);
+#if AT_RAW_TRANSPARENT_EN
+    if (ai->raw_trans) {
+        at_raw_trans_process(at);
+        return;
+    }    
+#endif    
     read_size = __get_adapter(ai)->read(rbuf, sizeof(rbuf));
 #if AT_URC_WARCH_EN
         urc_recv_process(ai, rbuf, read_size);

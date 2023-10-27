@@ -18,6 +18,10 @@
  *                             command execution fails.
  * 2023-01-10     roger.luo    Resolve URC message containing ':' character 
  *                             causing parsing failure.
+ * 2023-02-23     roger.luo    Added a temporary disable interface for URC to 
+ *                             solve the problem of URC matching exception when 
+ *                             receiving binary data from the modem.
+ * 2023-10-27     roger.luo    Added the function of transparent data transmission.
  ******************************************************************************/
 #ifndef _AT_CHAT_H_
 #define _AT_CHAT_H_
@@ -113,6 +117,36 @@ typedef struct {
 } at_response_t;
 
 /**
+ * @brief  The configuration for transparent transmission mode.
+ */
+typedef struct {
+    /**
+     * @brief       Exit command(Example:AT+TRANS=0). When this command is matched through the 
+     *              read interface, the on_exit event is generated.
+     */    
+    const char *exit_cmd;
+    /**
+     * @brief       Exit event, triggered when the exit command is currently matched. At this time, 
+     *              you can invoke 'at_raw_transport_exit' to exit the transparent transport mode.
+     */ 
+    void         (*on_exit)(void);    
+    /**
+     * @brief       Writting interface for transparent data transmission
+     * @param       buf   Data buffer
+     * @param       len    data length
+     * @return      Indicates the length of the written data
+     */
+    unsigned int (*write)(const void *buf, unsigned int len);
+    /**
+     * @brief       Reading interface for transparent data transmission
+     * @param       buf   Data buffer
+     * @param       len    data length
+     * @return      The length of the data actually read
+     */    
+    unsigned int (*read) (void *buf, unsigned int len);
+} at_raw_trans_conf_t;
+
+/**
  * @brief AT interface adapter
  */
 typedef struct  {
@@ -120,13 +154,28 @@ typedef struct  {
     void (*lock)(void);
     //Unlock, used in OS environment, fill in NULL if not required.
     void (*unlock)(void);
-    //Data write operation (non-blocking)
+    /**
+     * @brief       Data write operation (non-blocking)
+     * @param       buf   Data buffer
+     * @param       len    data length
+     * @return      Indicates the length of the written data
+     */    
     unsigned int (*write)(const void *buf, unsigned int len); 
-    //Data read operation (non-blocking)
+    /**
+     * @brief       Data read operation (non-blocking)
+     * @param       buf   Data buffer
+     * @param       len    data length
+     * @return      The length of the data actually read
+     */        
     unsigned int (*read)(void *buf, unsigned int len);       
-    //AT error event ( if not required, fill in NULL)
+    /**
+     * @brief       AT error event ( if not required, fill in NULL)
+     */    
     void (*error)(at_response_t *);
-    //Log output interface, which can print the complete AT interaction process, fill in NULL if not required.
+    /**
+     * @brief       Log output interface, which can print the complete AT interaction 
+     *              process, fill in NULL if not required.
+     */      
     void (*debug)(const char *fmt, ...);  
 #if AT_URC_WARCH_EN
     //URC buffer size, set according to the actual maximum URC frame when used.
@@ -223,7 +272,10 @@ typedef struct {
  *@brief AT object.
  */
 typedef struct at_obj {
-    const at_adapter_t *adap;      
+    const at_adapter_t *adap;    
+#if AT_RAW_TRANSPARENT_EN    
+    const at_raw_trans_conf_t *raw_conf;  
+#endif    
     void  *user_data;                                                 
 } at_obj_t;
 
@@ -238,6 +290,11 @@ void at_obj_set_user_data(at_obj_t *at, void *user_data);
 void *at_obj_get_user_data(at_obj_t *at);
 #if AT_URC_WARCH_EN
 void at_obj_set_urc(at_obj_t *at, const urc_item_t *tbl, int count);
+
+int at_obj_get_urcbuf_count(at_obj_t *at);
+
+void at_obj_urc_set_enable(at_obj_t *at, int enable, unsigned short timeout);
+
 #endif
 
 void at_obj_process(at_obj_t *at);
@@ -279,6 +336,12 @@ bool at_work_is_finish(at_context_t *ctx);
 at_resp_code  at_work_get_result(at_context_t *ctx);
 
 #endif //End of AT_WORK_CONTEXT_EN
+
+#if AT_RAW_TRANSPARENT_EN
+void at_raw_transport_enter(at_obj_t *obj, const at_raw_trans_conf_t *conf);
+
+void at_raw_transport_exit(at_obj_t *obj);
+#endif //End of //End of
 
 #endif //End of _AT_CHAT_H_
 

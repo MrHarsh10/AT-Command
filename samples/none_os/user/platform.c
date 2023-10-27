@@ -43,10 +43,10 @@ int fputc(int c, FILE *f)
  */
 static void bsp_init(void)
 {    
-    NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);  
-    tty.init(115200);
-    SystemCoreClockUpdate();
- 	SysTick_Config(SystemCoreClock / (1000 / SYS_TICK_INTERVAL));   //配置系统时钟
+	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);  
+	tty.init(115200);
+	SystemCoreClockUpdate();
+	SysTick_Config(SystemCoreClock / (1000 / SYS_TICK_INTERVAL));   //配置系统时钟
 	NVIC_SetPriority(SysTick_IRQn, 0);
     
 }system_init("bsp", bsp_init); 

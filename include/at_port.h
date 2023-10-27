@@ -66,6 +66,10 @@
  */
 #define AT_WORK_CONTEXT_EN  1u
 
+/**
+ * @brief Supports raw data transparent transmission
+ */
+#define AT_RAW_TRANSPARENT_EN  1u
 
 void *at_malloc(unsigned int nbytes);
 
