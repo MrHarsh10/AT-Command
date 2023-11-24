@@ -341,7 +341,7 @@ at_resp_code  at_work_get_result(at_context_t *ctx);
 void at_raw_transport_enter(at_obj_t *obj, const at_raw_trans_conf_t *conf);
 
 void at_raw_transport_exit(at_obj_t *obj);
-#endif //End of //End of
+#endif //End of AT_RAW_TRANSPARENT_EN
 
 #endif //End of _AT_CHAT_H_
 
