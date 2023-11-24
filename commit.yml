@@ -2,13 +2,19 @@
 branches: {
   }
 fileChange:
-  /src:
-    newFile: !uuid 'b4ce663d4e3cb2a304ea12173bb416871e1b3890'
-    oldFile: !uuid 'c26d2537b582e4dc3b7a0182bf1229fc73bb7817'
-  /src/at_chat.c:
-    newFile: !uuid 'dc4ff0ce91de5eaf95acebff5aa0454a70eece63'
-    oldFile: !uuid '95f3bdb2b89d4a092a36c8909ad90f898cafc768'
-gitCommitId: !uuid '79803ddc3c73ee3a73cdd6e478d7e52c39fd3803'
+  /docs:
+    newFile: !uuid '973f74bffd734492bb12ed05f5d61f958b229a29'
+    oldFile: !uuid '0373437a634a8e5be84f9964fe11fcc778482f45'
+  /docs/sidebar.md:
+    newFile: !uuid 'fc586d31f8ca7d5bd323ac6b35607e493d55738c'
+    oldFile: !uuid '2474fd880fc9f5453ccbe5c38390f88d3b6a4602'
+  /include:
+    newFile: !uuid '2c3b279187cc5de94b0c41784b709354233aae37'
+    oldFile: !uuid '9cdf48f0236ab78276e5cfcc90e86c6c9ce2d953'
+  /include/at_chat.h:
+    newFile: !uuid '367444f7ca7a4af0f4f17aad8cbf2ad055b91fcc'
+    oldFile: !uuid '9543266cc5e17859420d1bc9f5ea58954f832df9'
+gitCommitId: !uuid '18f9236e300022adfc7b57225aecd93e7474cc15'
 renames: {
   }
-revisionId: 34
+revisionId: 35
