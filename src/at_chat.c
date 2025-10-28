@@ -22,6 +22,8 @@
  *                             solve the problem of URC matching exception when 
  *                             receiving binary data from the modem.
  * 2023-10-27     roger.luo    Added the function of transparent data transmission.
+ * 2025-10-28     roger.luo    Solve the problem that the command terminator' \n' 
+ *                             exiting transparent transmission is malformed.
  ******************************************************************************/
 #include "at_chat.h"
 #include "at_port.h"
@@ -1261,7 +1263,7 @@ static void at_raw_trans_process(at_obj_t *obj)
             if (ai->recv_cnt >= ai->recv_bufsize)
                 ai->recv_cnt = 0;
             ai->recvbuf[ai->recv_cnt] = rbuf[i];
-            if (rbuf[i] == '\r' || rbuf[i] == 'n') {
+            if (rbuf[i] == '\r' || rbuf[i] == '\n') {
                 ai->recvbuf[ai->recv_cnt] = '\0';
                 ai->recv_cnt = 0;
                 if (strcasecmp(obj->raw_conf->exit_cmd, ai->recvbuf) != 0) {
